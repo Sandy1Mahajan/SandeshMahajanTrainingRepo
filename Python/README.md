@@ -817,77 +817,17 @@ array('i', [1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
 
 ---
 
+
 # Advanced Python
 
 ## OOPs
 
-OOPs (Object-Oriented Programming) is a programming approach that uses classes and objects to organize code. It helps in code reusability, security, modularity and maintainability.
+OOPs (Object-Oriented Programming) is a programming approach that uses classes and objects to organize code. It improves code reusability, modularity, security, and maintainability.
 
-### Class
+### Class and Object
 
-A class is a blueprint or template used to create objects. It contains variables and methods.
-
-**Syntax**
-
-```python
-class ClassName:
-    # variables
-    # methods
-    pass
-```
-
-**Example**
-
-```python
-class Student:
-    name = "Sandesh"
-    age = 22
-
-    def display(self):
-        print("Name:", self.name)
-        print("Age:", self.age)
-
-s1 = Student()
-
-s1.display()
-```
-
-**Output**
-
-```text
-Name: Sandesh
-Age: 22
-```
-
-### Object
-
-An object is an instance of a class. It is used to access the variables and methods defined inside a class.
-
-**Example**
-
-```python
-class Employee:
-    name = "Sandesh"
-    salary = 30000
-
-emp1 = Employee()
-
-print(emp1.name)
-print(emp1.salary)
-```
-
-**Output**
-
-```text
-Sandesh
-30000
-```
-
-### Constructor (__init__)
-
-A constructor is a special method that is automatically called when an object is created.
-
-In Python, the `__init__()` method is used to initialize object variables.
+- Class: A blueprint used to create objects.
+- Object: An instance of a class used to access its variables and methods.
 
 **Example**
 
@@ -903,10 +843,8 @@ class Student:
         print("Age:", self.age)
 
 s1 = Student("Sandesh", 22)
-s2 = Student("Rahul", 23)
 
 s1.display()
-s2.display()
 ```
 
 **Output**
@@ -914,15 +852,11 @@ s2.display()
 ```text
 Name: Sandesh
 Age: 22
-Name: Rahul
-Age: 23
 ```
 
-### self Keyword
+### Constructor (__init__)
 
-The `self` keyword refers to the current object of a class.
-
-It is used to access instance variables and methods inside the class.
+A constructor is a special method automatically called when an object is created. The `__init__()` method initializes object variables.
 
 **Example**
 
@@ -933,13 +867,10 @@ class Employee:
         self.name = name
         self.salary = salary
 
-    def display(self):
-        print(self.name)
-        print(self.salary)
-
 emp1 = Employee("Sandesh", 30000)
 
-emp1.display()
+print(emp1.name)
+print(emp1.salary)
 ```
 
 **Output**
@@ -949,18 +880,36 @@ Sandesh
 30000
 ```
 
+### self Keyword
+
+The `self` keyword refers to the current object of a class. It is used to access instance variables and methods.
+
+**Example**
+
+```python
+class Student:
+
+    def __init__(self, name):
+        self.name = name
+
+    def display(self):
+        print(self.name)
+
+s1 = Student("Sandesh")
+
+s1.display()
+```
+
+**Output**
+
+```text
+Sandesh
+```
+
 ### Instance Variables and Class Variables
 
-**Instance Variables**
-
-- Defined using `self`.
-- Each object has its own copy.
-- Values can be different for different objects.
-
-**Class Variables**
-
-- Defined directly inside the class.
-- Shared by all objects of the class.
+- Instance Variables: Defined using `self`. Each object has its own copy.
+- Class Variables: Defined inside the class and shared by all objects.
 
 **Example**
 
@@ -969,12 +918,11 @@ class Employee:
 
     company = "Cognologix"
 
-    def __init__(self, name, salary):
+    def __init__(self, name):
         self.name = name
-        self.salary = salary
 
-emp1 = Employee("Sandesh", 30000)
-emp2 = Employee("Rahul", 35000)
+emp1 = Employee("Sandesh")
+emp2 = Employee("Rahul")
 
 print(emp1.name)
 print(emp2.name)
@@ -996,67 +944,9 @@ Cognologix
 
 Python provides three main types of methods:
 
-1. Instance Method
-2. Class Method
-3. Static Method
-
-**Instance Method**
-
-An instance method works with instance variables and takes `self` as its first parameter.
-
-**Example**
-
-```python
-class Student:
-
-    def __init__(self, name):
-        self.name = name
-
-    def display(self):
-        print("Name:", self.name)
-
-s1 = Student("Sandesh")
-
-s1.display()
-```
-
-**Output**
-
-```text
-Name: Sandesh
-```
-
-**Class Method**
-
-A class method works with class variables and uses the `@classmethod` decorator.
-
-It takes `cls` as its first parameter.
-
-**Example**
-
-```python
-class Employee:
-
-    company = "Cognologix"
-
-    @classmethod
-    def display(cls):
-        print("Company:", cls.company)
-
-Employee.display()
-```
-
-**Output**
-
-```text
-Company: Cognologix
-```
-
-**Static Method**
-
-A static method does not require `self` or `cls`. It is generally used for utility operations related to a class.
-
-It uses the `@staticmethod` decorator.
+1. Instance Method – Uses `self` to access instance variables.
+2. Class Method – Uses `@classmethod` and `cls` to access class variables.
+3. Static Method – Uses `@staticmethod` and does not require `self` or `cls`.
 
 **Example**
 
@@ -1078,7 +968,7 @@ print(Calculator.add(10, 20))
 
 ### Four Pillars of OOPs
 
-The four main pillars of Object-Oriented Programming are:
+The four main pillars of OOPs are:
 
 1. Encapsulation
 2. Inheritance
@@ -1087,9 +977,9 @@ The four main pillars of Object-Oriented Programming are:
 
 ### Encapsulation
 
-Encapsulation means combining data and methods into a single unit (class) and controlling access to the data.
+Encapsulation means combining data and methods inside a class and controlling access to the data.
 
-Python uses naming conventions for access control:
+Python naming conventions:
 
 - Public: `name`
 - Protected: `_name`
@@ -1113,21 +1003,21 @@ account = BankAccount(1000)
 
 account.deposit(500)
 
-print("Balance:", account.get_balance())
+print(account.get_balance())
 ```
 
 **Output**
 
 ```text
-Balance: 1500
+1500
 ```
 
 ### Inheritance
 
 Inheritance allows one class to acquire the properties and methods of another class.
 
-- Parent Class: The class whose properties are inherited.
-- Child Class: The class that inherits properties from the parent class.
+- Parent Class: Class whose properties are inherited.
+- Child Class: Class that inherits properties.
 
 **Example**
 
@@ -1161,43 +1051,29 @@ Dog is barking
 
 One child class inherits from one parent class.
 
-**Example**
-
 ```python
 class Parent:
-
-    def display(self):
+    def show(self):
         print("Parent class")
 
 class Child(Parent):
     pass
 
 obj = Child()
-
-obj.display()
-```
-
-**Output**
-
-```text
-Parent class
+obj.show()
 ```
 
 **2. Multiple Inheritance**
 
 One child class inherits from multiple parent classes.
 
-**Example**
-
 ```python
 class Father:
-
-    def father_method(self):
+    def show_father(self):
         print("Father class")
 
 class Mother:
-
-    def mother_method(self):
+    def show_mother(self):
         print("Mother class")
 
 class Child(Father, Mother):
@@ -1205,148 +1081,62 @@ class Child(Father, Mother):
 
 obj = Child()
 
-obj.father_method()
-obj.mother_method()
-```
-
-**Output**
-
-```text
-Father class
-Mother class
+obj.show_father()
+obj.show_mother()
 ```
 
 **3. Multilevel Inheritance**
 
-A class inherits from another child class, creating multiple levels of inheritance.
-
-**Example**
+A class inherits from another child class, creating multiple levels.
 
 ```python
 class Grandfather:
-
-    def show_grandfather(self):
-        print("Grandfather class")
+    def show(self):
+        print("Grandfather")
 
 class Father(Grandfather):
-
-    def show_father(self):
-        print("Father class")
+    pass
 
 class Child(Father):
-
-    def show_child(self):
-        print("Child class")
+    pass
 
 obj = Child()
-
-obj.show_grandfather()
-obj.show_father()
-obj.show_child()
-```
-
-**Output**
-
-```text
-Grandfather class
-Father class
-Child class
+obj.show()
 ```
 
 **4. Hierarchical Inheritance**
 
 Multiple child classes inherit from the same parent class.
 
-**Example**
-
 ```python
 class Animal:
-
     def eat(self):
         print("Animal is eating")
 
 class Dog(Animal):
-
-    def bark(self):
-        print("Dog is barking")
+    pass
 
 class Cat(Animal):
-
-    def meow(self):
-        print("Cat is meowing")
+    pass
 
 d = Dog()
 c = Cat()
 
 d.eat()
-d.bark()
-
 c.eat()
-c.meow()
-```
-
-**Output**
-
-```text
-Animal is eating
-Dog is barking
-Animal is eating
-Cat is meowing
 ```
 
 **5. Hybrid Inheritance**
 
-Hybrid inheritance is a combination of two or more types of inheritance.
-
-**Example**
-
-```python
-class A:
-
-    def show_a(self):
-        print("Class A")
-
-class B(A):
-
-    def show_b(self):
-        print("Class B")
-
-class C(A):
-
-    def show_c(self):
-        print("Class C")
-
-class D(B, C):
-
-    def show_d(self):
-        print("Class D")
-
-obj = D()
-
-obj.show_a()
-obj.show_b()
-obj.show_c()
-obj.show_d()
-```
-
-**Output**
-
-```text
-Class A
-Class B
-Class C
-Class D
-```
+A combination of two or more types of inheritance.
 
 ### Polymorphism
 
-Polymorphism means one name or interface can have different behaviors depending on the object or situation.
+Polymorphism means one interface can have different behaviors depending on the object.
 
 **Method Overriding**
 
-When a child class provides its own implementation of a method already defined in the parent class, it is called method overriding.
-
-**Example**
+When a child class provides its own implementation of a parent class method.
 
 ```python
 class Animal:
@@ -1380,11 +1170,7 @@ Cat meows
 
 **Method Overloading**
 
-Method overloading means defining multiple methods with the same name but different parameters.
-
 Python does not support traditional method overloading directly. Similar behavior can be achieved using default arguments.
-
-**Example**
 
 ```python
 class Calculator:
@@ -1409,9 +1195,9 @@ print(obj.add(10, 20, 30))
 
 ### Abstraction
 
-Abstraction means hiding implementation details and showing only the essential features.
+Abstraction means hiding implementation details and showing only essential features.
 
-Python provides the `abc` module to implement abstraction using abstract classes and abstract methods.
+Python provides the `abc` module to implement abstraction.
 
 **Example**
 
@@ -1444,15 +1230,13 @@ Car started
 
 ## Exception Handling
 
-Exception handling is a mechanism used to handle runtime errors so that a program can continue or terminate gracefully instead of crashing unexpectedly.
+Exception handling is used to handle runtime errors so that a program does not terminate unexpectedly.
 
 ### Types of Errors
 
 **1. Syntax Error**
 
-A syntax error occurs when Python code does not follow the language syntax rules.
-
-**Example**
+Occurs when code does not follow Python syntax rules.
 
 ```python
 if 10 > 5
@@ -1462,14 +1246,12 @@ if 10 > 5
 **Output**
 
 ```text
-SyntaxError: expected ':'
+SyntaxError
 ```
 
 **2. Runtime Error**
 
-A runtime error occurs while the program is executing.
-
-**Example**
+Occurs while the program is executing.
 
 ```python
 a = 10
@@ -1488,30 +1270,29 @@ ZeroDivisionError: division by zero
 
 | Exception | Description |
 | :--- | :--- |
-| `ZeroDivisionError` | Dividing a number by zero |
-| `ValueError` | Invalid value passed to a function |
-| `TypeError` | Operation performed on an inappropriate data type |
-| `IndexError` | Accessing an invalid list or tuple index |
-| `KeyError` | Accessing a dictionary key that does not exist |
-| `NameError` | Using a variable that is not defined |
-| `FileNotFoundError` | Trying to open a file that does not exist |
-| `AttributeError` | Accessing an unavailable attribute |
-| `ImportError` | Importing a module or name that cannot be found |
+| `ZeroDivisionError` | Dividing by zero |
+| `ValueError` | Invalid value |
+| `TypeError` | Invalid data type operation |
+| `IndexError` | Invalid list or tuple index |
+| `KeyError` | Dictionary key does not exist |
+| `NameError` | Variable is not defined |
+| `FileNotFoundError` | File does not exist |
+| `AttributeError` | Attribute does not exist |
 
 ### try and except
 
 - `try`: Contains code that may generate an exception.
-- `except`: Handles the exception if it occurs.
+- `except`: Handles the exception.
 
 **Syntax**
 
 ```python
 try:
-    # Code that may cause an exception
+    # Risky code
     pass
 
 except ExceptionType:
-    # Handle the exception
+    # Handle exception
     pass
 ```
 
@@ -1523,8 +1304,6 @@ try:
     b = 0
 
     result = a / b
-
-    print(result)
 
 except ZeroDivisionError:
     print("Cannot divide by zero")
@@ -1538,7 +1317,7 @@ Cannot divide by zero
 
 ### Handling Multiple Exceptions
 
-We can use multiple `except` blocks to handle different types of exceptions.
+Multiple `except` blocks can handle different exceptions.
 
 **Example**
 
@@ -1550,43 +1329,16 @@ try:
     print("Result:", a / b)
 
 except ValueError:
-    print("Please enter valid numbers")
+    print("Enter valid numbers")
 
 except ZeroDivisionError:
     print("Cannot divide by zero")
 ```
 
-**Output**
+### else and finally
 
-```text
-Enter first number: 10
-Enter second number: 0
-Cannot divide by zero
-```
-
-### General Exception
-
-We can use `Exception` to handle most standard runtime exceptions.
-
-**Example**
-
-```python
-try:
-    a = 10 / 0
-
-except Exception as e:
-    print("Error:", e)
-```
-
-**Output**
-
-```text
-Error: division by zero
-```
-
-### else Block
-
-The `else` block executes only when no exception occurs in the `try` block.
+- `else`: Executes when no exception occurs.
+- `finally`: Always executes, whether an exception occurs or not.
 
 **Example**
 
@@ -1602,63 +1354,6 @@ except ZeroDivisionError:
 
 else:
     print("Result:", result)
-    print("No exception occurred")
-```
-
-**Output**
-
-```text
-Result: 5.0
-No exception occurred
-```
-
-### finally Block
-
-The `finally` block always executes, whether an exception occurs or not.
-
-It is commonly used for cleanup operations.
-
-**Example**
-
-```python
-try:
-    a = 10 / 0
-
-except ZeroDivisionError:
-    print("Cannot divide by zero")
-
-finally:
-    print("Program execution completed")
-```
-
-**Output**
-
-```text
-Cannot divide by zero
-Program execution completed
-```
-
-### Complete Exception Handling Structure
-
-Python allows us to use `try`, `except`, `else`, and `finally` together.
-
-**Example**
-
-```python
-try:
-    a = int(input("Enter first number: "))
-    b = int(input("Enter second number: "))
-
-    result = a / b
-
-except ValueError:
-    print("Invalid input")
-
-except ZeroDivisionError:
-    print("Cannot divide by zero")
-
-else:
-    print("Result:", result)
 
 finally:
     print("Execution completed")
@@ -1667,15 +1362,13 @@ finally:
 **Output**
 
 ```text
-Enter first number: 10
-Enter second number: 2
 Result: 5.0
 Execution completed
 ```
 
 ### raise Keyword
 
-The `raise` keyword is used to manually generate an exception when a specific condition is not satisfied.
+The `raise` keyword is used to manually generate an exception when a condition is not satisfied.
 
 **Example**
 
@@ -1696,7 +1389,7 @@ ValueError: Age must be 18 or above
 
 ### User-Defined Exceptions
 
-Python allows us to create our own exception classes by inheriting from the built-in `Exception` class.
+We can create custom exceptions by inheriting from the built-in `Exception` class.
 
 **Example**
 
@@ -1732,56 +1425,29 @@ Python provides the built-in `open()` function to work with files.
 
 ### Opening a File
 
-The `open()` function is used to open a file.
-
 **Syntax**
 
 ```python
 file = open("filename.txt", "mode")
 ```
 
-The `open()` function accepts two main arguments:
-
-- File name or path
-- File opening mode
-
 ### File Opening Modes
 
 | Mode | Description |
 | :--- | :--- |
-| `r` | Opens a file for reading. File must exist. |
-| `w` | Opens a file for writing. Creates a file if it does not exist and overwrites existing content. |
-| `a` | Opens a file for appending. Creates a file if it does not exist. |
-| `x` | Creates a new file. Raises an error if it already exists. |
-| `r+` | Opens a file for both reading and writing. File must exist. |
-| `w+` | Opens a file for reading and writing. Overwrites existing content. |
-| `a+` | Opens a file for reading and appending. |
-| `b` | Opens a file in binary mode. |
-| `t` | Opens a file in text mode (default). |
+| `r` | Read a file. File must exist. |
+| `w` | Write a file. Overwrites existing content. |
+| `a` | Append content to the end of a file. |
+| `x` | Create a new file. |
+| `r+` | Read and write a file. |
+| `w+` | Read and write, overwriting existing content. |
+| `b` | Binary mode. |
 
-### Creating a File
+### Creating and Writing a File
 
-We can use `w` mode to create a new file.
+The `w` mode creates a file if it does not exist and overwrites existing content.
 
-**Example**
-
-```python
-file = open("demo.txt", "w")
-
-file.close()
-
-print("File created successfully")
-```
-
-**Output**
-
-```text
-File created successfully
-```
-
-### Writing to a File
-
-The `write()` method is used to write content into a file.
+The `write()` method writes data into a file.
 
 **Example**
 
@@ -1811,9 +1477,7 @@ Learning File Handling
 
 ### Reading a File
 
-The `read()` method reads the content of a file.
-
-**Example**
+The `read()` method reads the complete file content.
 
 ```python
 file = open("demo.txt", "r")
@@ -1832,16 +1496,16 @@ Hello Python
 Learning File Handling
 ```
 
-### readline() Method
+### readline() and readlines()
 
-The `readline()` method reads one line at a time from a file.
+- `readline()`: Reads one line at a time.
+- `readlines()`: Reads all lines and returns them as a list.
 
 **Example**
 
 ```python
 file = open("demo.txt", "r")
 
-print(file.readline())
 print(file.readline())
 
 file.close()
@@ -1851,35 +1515,11 @@ file.close()
 
 ```text
 Hello Python
-
-Learning File Handling
-```
-
-### readlines() Method
-
-The `readlines()` method reads all lines and returns them as a list.
-
-**Example**
-
-```python
-file = open("demo.txt", "r")
-
-data = file.readlines()
-
-print(data)
-
-file.close()
-```
-
-**Output**
-
-```text
-['Hello Python\n', 'Learning File Handling']
 ```
 
 ### Appending to a File
 
-The `a` mode is used to add new content at the end of an existing file without deleting previous content.
+The `a` mode adds new content at the end without deleting existing content.
 
 **Example**
 
@@ -1899,57 +1539,9 @@ print("Data appended successfully")
 Data appended successfully
 ```
 
-**Content of demo.txt**
-
-```text
-Hello Python
-Learning File Handling
-Python is easy to learn
-```
-
-### writelines() Method
-
-The `writelines()` method writes multiple strings into a file.
-
-It does not automatically add newline characters.
-
-**Example**
-
-```python
-lines = [
-    "Java\n",
-    "Python\n",
-    "SQL\n"
-]
-
-file = open("languages.txt", "w")
-
-file.writelines(lines)
-
-file.close()
-
-print("Data written successfully")
-```
-
-**Output**
-
-```text
-Data written successfully
-```
-
-**Content of languages.txt**
-
-```text
-Java
-Python
-SQL
-```
-
 ### with Statement
 
-The `with` statement is used to open files and automatically close them after the block finishes.
-
-It is recommended because we do not need to call `close()` manually.
+The `with` statement automatically closes a file after the block finishes. It is the recommended way to handle files.
 
 **Example**
 
@@ -1978,8 +1570,7 @@ We can use exception handling to manage file-related errors.
 ```python
 try:
     with open("data.txt", "r") as file:
-        data = file.read()
-        print(data)
+        print(file.read())
 
 except FileNotFoundError:
     print("File does not exist")
@@ -1996,36 +1587,9 @@ File does not exist
 
 ### Working with File Paths
 
-We can use the `os` module to check whether a file exists and retrieve its information.
+Python provides the `os` module and `pathlib` module to work with files and directories.
 
-**Example**
-
-```python
-import os
-
-file_name = "demo.txt"
-
-if os.path.exists(file_name):
-    print("File exists")
-
-    print("File size:", os.path.getsize(file_name), "bytes")
-
-else:
-    print("File does not exist")
-```
-
-**Output**
-
-```text
-File exists
-File size: 62 bytes
-```
-
-### Using pathlib
-
-`pathlib` provides an object-oriented way to work with file and directory paths.
-
-**Example**
+**Example using pathlib**
 
 ```python
 from pathlib import Path
@@ -2033,10 +1597,10 @@ from pathlib import Path
 file_path = Path("demo.txt")
 
 if file_path.exists():
+
     print("File exists")
 
-    content = file_path.read_text()
-    print(content)
+    print(file_path.read_text())
 
 else:
     print("File does not exist")
