@@ -126,12 +126,7 @@
 | `kill -9 PID` | Forcefully terminates a process. |
 | `pkill process` | Terminates processes by name. |
 | `pgrep process` | Finds process IDs by name. |
-| `jobs` | Displays background jobs. |
-| `bg` | Resumes a suspended job in background. |
-| `fg` | Brings a background job to foreground. |
-| `nohup command &` | Runs a command independently of terminal closure. |
-| `nice` | Starts a process with a specified priority. |
-| `renice` | Changes priority of a running process. |
+
 
 ## 9. System Information Commands
 
@@ -144,14 +139,6 @@
 | `cal` | Displays calendar. |
 | `uptime` | Displays system running time and load. |
 | `free -h` | Displays memory usage. |
-| `lscpu` | Displays CPU information. |
-| `lsblk` | Displays block devices. |
-| `lspci` | Displays PCI devices. |
-| `lsusb` | Displays USB devices. |
-| `df -h` | Displays filesystem disk usage. |
-| `du -sh folder/` | Displays directory size. |
-| `dmesg` | Displays kernel messages. |
-| `uname -r` | Displays kernel version. |
 
 ## 10. Networking Commands
 
@@ -247,41 +234,10 @@
 | `command -v python3` | Finds command executable or definition. |
 | `exit` | Exits current shell. |
 
-## 16. Shell Scripting Commands
 
-| Command | Description |
-|---|---|
-| `bash script.sh` | Executes a Bash script. |
-| `./script.sh` | Executes a script directly. |
-| `chmod +x script.sh` | Makes a script executable. |
-| `read variable` | Takes user input. |
-| `echo $variable` | Displays variable value. |
-| `if` | Executes conditional statements. |
-| `case` | Executes multi-option conditional logic. |
-| `for` | Repeats commands over a sequence. |
-| `while` | Repeats commands while a condition is true. |
-| `until` | Repeats commands until a condition becomes true. |
-| `break` | Exits a loop. |
-| `continue` | Skips current loop iteration. |
-| `return` | Returns from a function. |
-| `exit` | Terminates a script or shell. |
 
-## 17. Service Management Commands
 
-| Command | Description |
-|---|---|
-| `systemctl status service` | Checks service status. |
-| `sudo systemctl start service` | Starts a service. |
-| `sudo systemctl stop service` | Stops a service. |
-| `sudo systemctl restart service` | Restarts a service. |
-| `sudo systemctl reload service` | Reloads service configuration. |
-| `sudo systemctl enable service` | Enables service at startup. |
-| `sudo systemctl disable service` | Disables service at startup. |
-| `systemctl list-units --type=service` | Lists loaded services. |
-| `journalctl -u service` | Displays service logs. |
-| `journalctl -f` | Follows system logs in real time. |
-
-## 18. Help and Documentation Commands
+## 16. Help and Documentation Commands
 
 | Command | Description |
 |---|---|
@@ -292,17 +248,3 @@
 | `apropos network` | Searches manual descriptions by keyword. |
 | `type cd` | Displays how a command is interpreted. |
 
-## 19. Important Terminal Shortcuts
-
-| Shortcut | Description |
-|---|---|
-| `Ctrl + C` | Stops the running command. |
-| `Ctrl + Z` | Suspends the running process. |
-| `Ctrl + D` | Sends EOF or exits the shell. |
-| `Ctrl + L` | Clears terminal screen. |
-| `Ctrl + A` | Moves cursor to beginning of line. |
-| `Ctrl + E` | Moves cursor to end of line. |
-| `Ctrl + R` | Searches command history. |
-| `Tab` | Auto-completes commands and paths. |
-| `Up Arrow` | Displays previous command. |
-| `Down Arrow` | Displays next command. |
