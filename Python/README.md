@@ -1614,3 +1614,1151 @@ Hello Python
 Learning File Handling
 Python is easy to learn
 ```
+
+
+# Pandas
+
+Pandas is a Python library used for data manipulation, data cleaning, and data analysis.
+
+It provides two main data structures: Series and DataFrame.
+
+
+**Example**
+
+```python
+# pip install pandas
+
+import pandas as pd
+
+print(pd.__version__)
+```
+
+**Output**
+
+```text
+2.x.x
+```
+
+## Series
+
+A Series is a one-dimensional labeled data structure that can store different types of data.
+
+**Example**
+
+```python
+import pandas as pd
+
+data = [10, 20, 30, 40, 50]
+
+s = pd.Series(data)
+
+print(s)
+```
+
+**Output**
+
+```text
+0    10
+1    20
+2    30
+3    40
+4    50
+dtype: int64
+```
+
+### Creating Series with Custom Index
+
+We can assign custom labels to the values in a Series using the index parameter.
+
+**Example**
+
+```python
+import pandas as pd
+
+data = [85, 90, 75]
+
+s = pd.Series(data, index=["Maths", "Science", "English"])
+
+print(s)
+print(s["Maths"])
+```
+
+**Output**
+
+```text
+Maths      85
+Science    90
+English    75
+dtype: int64
+
+85
+```
+
+## DataFrame
+
+A DataFrame is a two-dimensional data structure that stores data in rows and columns.
+
+**Example**
+
+```python
+import pandas as pd
+
+data = {
+    "Name": ["Sandesh", "Rahul", "Amit"],
+    "Age": [22, 23, 24],
+    "City": ["Pune", "Mumbai", "Delhi"]
+}
+
+df = pd.DataFrame(data)
+
+print(df)
+```
+
+**Output**
+
+```text
+      Name  Age    City
+0  Sandesh   22    Pune
+1    Rahul   23  Mumbai
+2     Amit   24   Delhi
+```
+
+## Reading Data
+
+Pandas provides functions to read data from different file formats such as CSV, Excel and JSON.
+
+### Reading CSV Files
+
+The `read_csv()` function is used to read data from a CSV file.
+
+**Example**
+
+```python
+import pandas as pd
+
+df = pd.read_csv("employees.csv")
+
+print(df)
+```
+
+**Output**
+
+```text
+      Name  Age  Salary
+0  Sandesh   22   25000
+1    Rahul   23   30000
+2     Amit   24   35000
+```
+
+### Reading Excel Files
+
+The `read_excel()` function is used to read data from Excel files.
+
+**Example**
+
+```python
+df = pd.read_excel("employees.xlsx")
+
+print(df)
+```
+
+**Output**
+
+```text
+      Name  Age  Salary
+0  Sandesh   22   25000
+1    Rahul   23   30000
+2     Amit   24   35000
+```
+
+### Reading JSON Files
+
+The `read_json()` function is used to read data from JSON files.
+
+**Example**
+
+```python
+df = pd.read_json("employees.json")
+
+print(df)
+```
+
+**Output**
+
+```text
+      Name  Age  Salary
+0  Sandesh   22   25000
+1    Rahul   23   30000
+2     Amit   24   35000
+```
+
+## Exploring Data
+
+Pandas provides different functions to understand the structure and contents of a dataset.
+
+### head()
+
+The `head()` function displays the first five rows by default.
+
+**Example**
+
+```python
+print(df.head())
+```
+
+**Output**
+
+```text
+      Name  Age  Salary
+0  Sandesh   22   25000
+1    Rahul   23   30000
+2     Amit   24   35000
+```
+
+### tail()
+
+The `tail()` function displays the last five rows by default.
+
+**Example**
+
+```python
+print(df.tail(2))
+```
+
+**Output**
+
+```text
+    Name  Age  Salary
+1  Rahul   23   30000
+2   Amit   24   35000
+```
+
+### shape
+
+The `shape` attribute returns the number of rows and columns in a DataFrame.
+
+**Example**
+
+```python
+print(df.shape)
+```
+
+**Output**
+
+```text
+(3, 3)
+```
+
+### columns
+
+The `columns` attribute returns all column names.
+
+**Example**
+
+```python
+print(df.columns)
+```
+
+**Output**
+
+```text
+Index(['Name', 'Age', 'Salary'], dtype='object')
+```
+
+### info()
+
+The `info()` function displays information about the DataFrame, including columns, data types and non-null values.
+
+**Example**
+
+```python
+df.info()
+```
+
+**Output**
+
+```text
+<class 'pandas.DataFrame'>
+RangeIndex: 3 entries, 0 to 2
+Data columns (total 3 columns):
+ #   Column  Non-Null Count  Dtype
+ 0   Name    3 non-null      object
+ 1   Age     3 non-null      int64
+ 2   Salary  3 non-null      int64
+dtypes: int64(2), object(1)
+```
+
+### describe()
+
+The `describe()` function provides statistical information about numerical columns.
+
+**Example**
+
+```python
+print(df.describe())
+```
+
+**Output**
+
+```text
+        Age       Salary
+count   3.0      3.000000
+mean   23.0  30000.000000
+std     1.0   5000.000000
+min    22.0  25000.000000
+25%    22.5  27500.000000
+50%    23.0  30000.000000
+75%    23.5  32500.000000
+max    24.0  35000.000000
+```
+
+## Selecting Data
+
+Pandas allows us to select specific rows and columns from a DataFrame.
+
+### Selecting a Single Column
+
+We can select a column by using its column name.
+
+**Example**
+
+```python
+print(df["Name"])
+```
+
+**Output**
+
+```text
+0    Sandesh
+1      Rahul
+2       Amit
+Name: Name, dtype: object
+```
+
+### Selecting Multiple Columns
+
+We can select multiple columns by passing a list of column names.
+
+**Example**
+
+```python
+print(df[["Name", "Salary"]])
+```
+
+**Output**
+
+```text
+      Name  Salary
+0  Sandesh   25000
+1    Rahul   30000
+2     Amit   35000
+```
+
+### loc()
+
+The `loc[]` function is used to select rows and columns using their labels.
+
+**Example**
+
+```python
+print(df.loc[0])
+print(df.loc[0:1, ["Name", "Salary"]])
+```
+
+**Output**
+
+```text
+Name      Sandesh
+Age            22
+Salary      25000
+Name: 0, dtype: object
+
+      Name  Salary
+0  Sandesh   25000
+1    Rahul   30000
+```
+
+### iloc()
+
+The `iloc[]` function is used to select rows and columns using integer positions.
+
+**Example**
+
+```python
+print(df.iloc[0])
+print(df.iloc[0:2, 0:2])
+```
+
+**Output**
+
+```text
+Name      Sandesh
+Age            22
+Salary      25000
+Name: 0, dtype: object
+
+      Name  Age
+0  Sandesh   22
+1    Rahul   23
+```
+
+## Filtering Data
+
+Filtering is used to retrieve records based on specified conditions.
+
+### Single Condition
+
+We can filter records using comparison operators.
+
+**Example**
+
+```python
+print(df[df["Age"] > 22])
+```
+
+**Output**
+
+```text
+    Name  Age  Salary
+1  Rahul   23   30000
+2   Amit   24   35000
+```
+
+### Multiple Conditions
+
+We can combine multiple conditions using logical operators.
+
+- `&` - AND
+- `|` - OR
+- `~` - NOT
+
+**Example**
+
+```python
+print(df[(df["Age"] > 22) & (df["Salary"] > 30000)])
+```
+
+**Output**
+
+```text
+   Name  Age  Salary
+2  Amit   24   35000
+```
+
+### isin()
+
+The `isin()` function checks whether values belong to a specified list.
+
+**Example**
+
+```python
+print(df[df["City"].isin(["Pune", "Delhi"])])
+```
+
+**Output**
+
+```text
+      Name  Age  City
+0  Sandesh   22  Pune
+2     Amit   24  Delhi
+```
+
+## Adding and Updating Data
+
+Pandas allows us to add new columns, update existing values and insert new rows.
+
+### Adding Columns
+
+We can add a new column by assigning values to it.
+
+**Example**
+
+```python
+df["Department"] = ["IT", "HR", "Finance"]
+
+print(df)
+```
+
+**Output**
+
+```text
+      Name  Age  Salary Department
+0  Sandesh   22   25000         IT
+1    Rahul   23   30000         HR
+2     Amit   24   35000    Finance
+```
+
+### Updating Column Values
+
+We can update values using column names and conditions.
+
+**Example**
+
+```python
+df["Salary"] = df["Salary"] + 5000
+
+print(df["Salary"])
+```
+
+**Output**
+
+```text
+0    30000
+1    35000
+2    40000
+Name: Salary, dtype: int64
+```
+
+### Adding Rows
+
+We can add a new row using the `loc[]` function.
+
+**Example**
+
+```python
+df.loc[len(df)] = ["Priya", 22, 28000, "IT"]
+
+print(df)
+```
+
+**Output**
+
+```text
+      Name  Age  Salary Department
+0  Sandesh   22   30000         IT
+1    Rahul   23   35000         HR
+2     Amit   24   40000    Finance
+3    Priya   22   28000         IT
+```
+
+## Removing Data
+
+The `drop()` function is used to remove rows or columns from a DataFrame.
+
+### Removing Columns
+
+We can remove columns using the `columns` parameter.
+
+**Example**
+
+```python
+df.drop(columns=["Department"], inplace=True)
+
+print(df)
+```
+
+**Output**
+
+```text
+      Name  Age  Salary
+0  Sandesh   22   30000
+1    Rahul   23   35000
+2     Amit   24   40000
+3    Priya   22   28000
+```
+
+### Removing Rows
+
+We can remove rows using the `index` parameter.
+
+**Example**
+
+```python
+df.drop(index=[0], inplace=True)
+
+print(df)
+```
+
+**Output**
+
+```text
+    Name  Age  Salary
+1  Rahul   23   35000
+2   Amit   24   40000
+3  Priya   22   28000
+```
+
+## Handling Missing Values
+
+Missing values represent unavailable or empty data in a dataset.
+
+### isnull()
+
+The `isnull()` function identifies missing values in a DataFrame.
+
+**Example**
+
+```python
+import pandas as pd
+
+data = {
+    "Name": ["Sandesh", "Rahul", "Amit"],
+    "Age": [22, None, 24],
+    "Salary": [25000, 30000, None]
+}
+
+df = pd.DataFrame(data)
+
+print(df.isnull())
+```
+
+**Output**
+
+```text
+    Name    Age  Salary
+0  False  False   False
+1  False   True   False
+2  False  False    True
+```
+
+### isnull().sum()
+
+This function counts the number of missing values in each column.
+
+**Example**
+
+```python
+print(df.isnull().sum())
+```
+
+**Output**
+
+```text
+Name      0
+Age       1
+Salary    1
+dtype: int64
+```
+
+### fillna()
+
+The `fillna()` function replaces missing values with specified values.
+
+**Example**
+
+```python
+df["Age"] = df["Age"].fillna(0)
+
+df["Salary"] = df["Salary"].fillna(df["Salary"].mean())
+
+print(df)
+```
+
+**Output**
+
+```text
+      Name   Age   Salary
+0  Sandesh  22.0  25000.0
+1    Rahul   0.0  30000.0
+2     Amit  24.0  27500.0
+```
+
+### dropna()
+
+The `dropna()` function removes rows or columns containing missing values.
+
+**Example**
+
+```python
+df.dropna(inplace=True)
+
+print(df)
+```
+
+**Output**
+
+```text
+      Name   Age   Salary
+0  Sandesh  22.0  25000.0
+1    Rahul   0.0  30000.0
+2     Amit  24.0  27500.0
+```
+
+## Handling Duplicate Values
+
+Duplicate records are repeated entries in a dataset.
+
+### duplicated()
+
+The `duplicated()` function identifies duplicate rows.
+
+**Example**
+
+```python
+data = {
+    "Name": ["Sandesh", "Rahul", "Sandesh"],
+    "Age": [22, 23, 22]
+}
+
+df = pd.DataFrame(data)
+
+print(df.duplicated())
+```
+
+**Output**
+
+```text
+0    False
+1    False
+2     True
+dtype: bool
+```
+
+### drop_duplicates()
+
+The `drop_duplicates()` function removes duplicate rows.
+
+**Example**
+
+```python
+df.drop_duplicates(inplace=True)
+
+print(df)
+```
+
+**Output**
+
+```text
+      Name  Age
+0  Sandesh   22
+1    Rahul   23
+```
+
+## Sorting Data
+
+The `sort_values()` function is used to sort records based on column values.
+
+### Ascending Order
+
+Ascending order sorts values from smallest to largest.
+
+**Example**
+
+```python
+df = pd.DataFrame({
+    "Name": ["Sandesh", "Rahul", "Amit"],
+    "Salary": [25000, 35000, 30000]
+})
+
+print(df.sort_values(by="Salary"))
+```
+
+**Output**
+
+```text
+      Name  Salary
+0  Sandesh   25000
+2     Amit   30000
+1    Rahul   35000
+```
+
+### Descending Order
+
+Descending order sorts values from largest to smallest.
+
+**Example**
+
+```python
+print(df.sort_values(by="Salary", ascending=False))
+```
+
+**Output**
+
+```text
+      Name  Salary
+1    Rahul   35000
+2     Amit   30000
+0  Sandesh   25000
+```
+
+## Aggregate Functions
+
+Aggregate functions perform calculations on numerical data.
+
+### sum()
+
+Returns the total of all values.
+
+**Example**
+
+```python
+print(df["Salary"].sum())
+```
+
+**Output**
+
+```text
+90000
+```
+
+### mean()
+
+Returns the average of all values.
+
+**Example**
+
+```python
+print(df["Salary"].mean())
+```
+
+**Output**
+
+```text
+30000.0
+```
+
+### max() and min()
+
+Returns the maximum and minimum values.
+
+**Example**
+
+```python
+print(df["Salary"].max())
+print(df["Salary"].min())
+```
+
+**Output**
+
+```text
+35000
+25000
+```
+
+### count()
+
+Returns the number of non-missing values.
+
+**Example**
+
+```python
+print(df["Salary"].count())
+```
+
+**Output**
+
+```text
+3
+```
+
+## GroupBy
+
+The `groupby()` function is used to group records based on a particular column and perform operations on each group.
+
+**Example**
+
+```python
+data = {
+    "Name": ["Sandesh", "Rahul", "Amit", "Priya"],
+    "Department": ["IT", "HR", "IT", "HR"],
+    "Salary": [25000, 30000, 35000, 40000]
+}
+
+df = pd.DataFrame(data)
+
+print(df.groupby("Department")["Salary"].mean())
+```
+
+**Output**
+
+```text
+Department
+HR    35000.0
+IT    30000.0
+Name: Salary, dtype: float64
+```
+
+### agg()
+
+The `agg()` function allows us to perform multiple aggregate operations on grouped data.
+
+**Example**
+
+```python
+print(df.groupby("Department")["Salary"].agg(["sum", "mean", "max"]))
+```
+
+**Output**
+
+```text
+               sum     mean    max
+Department
+HR           70000  35000.0  40000
+IT           60000  30000.0  35000
+```
+
+## Merging DataFrames
+
+The `merge()` function combines two DataFrames using a common column. It works similarly to SQL JOIN operations.
+
+**Example**
+
+```python
+employees = pd.DataFrame({
+    "Emp_ID": [1, 2, 3],
+    "Name": ["Sandesh", "Rahul", "Amit"]
+})
+
+departments = pd.DataFrame({
+    "Emp_ID": [1, 2, 3],
+    "Department": ["IT", "HR", "Finance"]
+})
+
+result = pd.merge(employees, departments, on="Emp_ID")
+
+print(result)
+```
+
+**Output**
+
+```text
+   Emp_ID     Name Department
+0       1  Sandesh         IT
+1       2    Rahul         HR
+2       3     Amit    Finance
+```
+
+### Types of Joins
+
+Pandas supports different types of joins.
+
+- Inner Join - Returns matching records from both DataFrames.
+- Left Join - Returns all records from the left DataFrame.
+- Right Join - Returns all records from the right DataFrame.
+- Outer Join - Returns all records from both DataFrames.
+
+**Example**
+
+```python
+employees = pd.DataFrame({
+    "Emp_ID": [1, 2, 3],
+    "Name": ["Sandesh", "Rahul", "Amit"]
+})
+
+departments = pd.DataFrame({
+    "Emp_ID": [1, 2],
+    "Department": ["IT", "HR"]
+})
+
+result = pd.merge(employees, departments, on="Emp_ID", how="left")
+
+print(result)
+```
+
+**Output**
+
+```text
+   Emp_ID     Name Department
+0       1  Sandesh         IT
+1       2    Rahul         HR
+2       3     Amit        NaN
+```
+
+## Concatenating DataFrames
+
+The `concat()` function combines two or more DataFrames vertically or horizontally.
+
+**Example**
+
+```python
+df1 = pd.DataFrame({
+    "Name": ["Sandesh", "Rahul"],
+    "Age": [22, 23]
+})
+
+df2 = pd.DataFrame({
+    "Name": ["Amit", "Priya"],
+    "Age": [24, 22]
+})
+
+result = pd.concat([df1, df2], ignore_index=True)
+
+print(result)
+```
+
+**Output**
+
+```text
+      Name  Age
+0  Sandesh   22
+1    Rahul   23
+2     Amit   24
+3    Priya   22
+```
+
+## Applying Functions
+
+The `apply()` function is used to apply a function to values in a Series or DataFrame.
+
+**Example**
+
+```python
+df = pd.DataFrame({
+    "Name": ["Sandesh", "Rahul", "Amit"],
+    "Salary": [25000, 30000, 35000]
+})
+
+df["Updated_Salary"] = df["Salary"].apply(lambda x: x + 5000)
+
+print(df)
+```
+
+**Output**
+
+```text
+      Name  Salary  Updated_Salary
+0  Sandesh   25000           30000
+1    Rahul   30000           35000
+2     Amit   35000           40000
+```
+
+## Renaming Columns
+
+The `rename()` function is used to change existing column names.
+
+**Example**
+
+```python
+df.rename(columns={"Name": "Employee_Name"}, inplace=True)
+
+print(df.columns)
+```
+
+**Output**
+
+```text
+Index(['Employee_Name', 'Salary', 'Updated_Salary'], dtype='object')
+```
+
+## Changing Data Types
+
+The `astype()` function converts a column from one data type to another.
+
+**Example**
+
+```python
+df["Salary"] = df["Salary"].astype(float)
+
+print(df.dtypes)
+```
+
+**Output**
+
+```text
+Employee_Name       object
+Salary             float64
+Updated_Salary       int64
+dtype: object
+```
+
+## Working with Dates
+
+Pandas provides datetime functions to work with date and time values.
+
+### to_datetime()
+
+The `to_datetime()` function converts values into datetime format.
+
+**Example**
+
+```python
+data = {
+    "Name": ["Sandesh", "Rahul"],
+    "Joining_Date": ["2026-01-10", "2026-02-15"]
+}
+
+df = pd.DataFrame(data)
+
+df["Joining_Date"] = pd.to_datetime(df["Joining_Date"])
+
+print(df)
+```
+
+**Output**
+
+```text
+      Name Joining_Date
+0  Sandesh   2026-01-10
+1    Rahul   2026-02-15
+```
+
+### Extracting Date Components
+
+We can extract year, month and day using the `.dt` accessor.
+
+**Example**
+
+```python
+df["Year"] = df["Joining_Date"].dt.year
+df["Month"] = df["Joining_Date"].dt.month
+df["Day"] = df["Joining_Date"].dt.day
+
+print(df)
+```
+
+**Output**
+
+```text
+      Name Joining_Date  Year  Month  Day
+0  Sandesh   2026-01-10  2026      1   10
+1    Rahul   2026-02-15  2026      2   15
+```
+
+## Exporting Data
+
+Pandas provides functions to export DataFrames into different file formats.
+
+### Exporting CSV
+
+The `to_csv()` function saves a DataFrame as a CSV file.
+
+**Example**
+
+```python
+df.to_csv("output.csv", index=False)
+
+print("CSV file created successfully")
+```
+
+**Output**
+
+```text
+CSV file created successfully
+```
+
+### Exporting Excel
+
+The `to_excel()` function saves a DataFrame as an Excel file.
+
+**Example**
+
+```python
+df.to_excel("output.xlsx", index=False)
+
+print("Excel file created successfully")
+```
+
+**Output**
+
+```text
+Excel file created successfully
+```
+
+### Exporting JSON
+
+The `to_json()` function saves a DataFrame in JSON format.
+
+**Example**
+
+```python
+df.to_json("output.json", orient="records", indent=4)
+
+print("JSON file created successfully")
+```
+
+**Output**
+
+```text
+JSON file created successfully
+```
+
