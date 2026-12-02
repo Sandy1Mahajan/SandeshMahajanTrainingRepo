@@ -2762,3 +2762,211 @@ print("JSON file created successfully")
 JSON file created successfully
 ```
 
+
+# SQLAlchemy
+
+SQLAlchemy is a Python library used to connect Python applications with databases. It allows us to perform database operations using Python code instead of writing raw SQL queries.
+
+
+**Example**
+
+```python
+# pip install sqlalchemy
+```
+
+## Database Connection
+
+SQLAlchemy uses an Engine to establish a connection between Python and a database.
+
+**Example**
+
+```python
+from sqlalchemy import create_engine
+
+engine = create_engine("sqlite:///employees.db")
+
+print("Database connected successfully")
+```
+
+**Output**
+
+```text
+Database connected successfully
+```
+
+## Creating Tables
+
+SQLAlchemy allows us to create database tables using Python classes.
+
+**Example**
+
+```python
+from sqlalchemy import create_engine, String, Integer
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+
+engine = create_engine("sqlite:///employees.db")
+
+class Base(DeclarativeBase):
+    pass
+
+class Employee(Base):
+    __tablename__ = "employees"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(50))
+    age: Mapped[int] = mapped_column(Integer)
+
+Base.metadata.create_all(engine)
+
+print("Table created successfully")
+```
+
+**Output**
+
+```text
+Table created successfully
+```
+
+## Inserting Records
+
+The `Session` is used to perform database operations such as inserting records.
+
+**Example**
+
+```python
+from sqlalchemy.orm import Session
+
+with Session(engine) as session:
+    emp = Employee(name="Sandesh", age=22)
+
+    session.add(emp)
+    session.commit()
+
+    print("Employee inserted successfully")
+```
+
+**Output**
+
+```text
+Employee inserted successfully
+```
+
+## Fetching Records
+
+The `select()` function is used to retrieve records from a database.
+
+**Example**
+
+```python
+from sqlalchemy import select
+
+with Session(engine) as session:
+    employees = session.scalars(select(Employee)).all()
+
+    for emp in employees:
+        print(emp.id, emp.name, emp.age)
+```
+
+**Output**
+
+```text
+1 Sandesh 22
+```
+
+## Filtering Records
+
+The `where()` method is used to retrieve records based on conditions.
+
+**Example**
+
+```python
+with Session(engine) as session:
+    stmt = select(Employee).where(Employee.age > 21)
+
+    employees = session.scalars(stmt).all()
+
+    for emp in employees:
+        print(emp.name)
+```
+
+**Output**
+
+```text
+Sandesh
+```
+
+## Updating Records
+
+We can update records by fetching an object, modifying its attributes and committing the transaction.
+
+**Example**
+
+```python
+with Session(engine) as session:
+    emp = session.get(Employee, 1)
+
+    emp.age = 23
+
+    session.commit()
+
+    print("Employee updated successfully")
+```
+
+**Output**
+
+```text
+Employee updated successfully
+```
+
+## Deleting Records
+
+The `delete()` method is used to remove records from a database.
+
+**Example**
+
+```python
+with Session(engine) as session:
+    emp = session.get(Employee, 1)
+
+    session.delete(emp)
+    session.commit()
+
+    print("Employee deleted successfully")
+```
+
+**Output**
+
+```text
+Employee deleted successfully
+```
+
+## SQLAlchemy ORM
+
+ORM stands for Object Relational Mapping. It allows us to interact with database tables using Python classes and objects instead of writing SQL queries directly.
+
+**Example**
+
+```python
+employee = Employee(name="Rahul", age=24)
+
+print(employee.name)
+print(employee.age)
+```
+
+**Output**
+
+```text
+Rahul
+24
+```
+
+## Important SQLAlchemy Concepts
+
+- **Engine:** Establishes a connection with the database.
+- **Session:** Manages database operations and transactions.
+- **Model:** Python class representing a database table.
+- **ORM:** Maps Python objects to database records.
+- **Query:** Retrieves or modifies database records.
+- **Commit:** Saves changes permanently.
+- **Rollback:** Reverts uncommitted changes.
+- **Relationship:** Defines relationships between database tables.
