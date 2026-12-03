@@ -6,13 +6,13 @@
   - Reference: [Angular Documentation](https://angular.dev/overview)
 
 - [Core Java – Open README](../CoreJava/README.md)
-  - Reference: [Java Documentation](https://docs.oracle.com/en/java/)
+  - Reference: [Java Documentation](https://www.baeldung.com/get-started-with-java-series))
 
 - [Data JPA – Open README](../DataJPA/README.md)
   - Reference: [Spring Data JPA Documentation](https://docs.spring.io/spring-data/jpa/reference/)
 
 - [GitHub – Open README](../Github/README.md)
-  - Reference: [GitHub Documentation](https://docs.github.com/en)
+  - Reference: [GitHub Documentation]([https://docs.github.com/en](https://www.w3schools.com/git/default.asp))
 
 - [Linux – Open README](../Linux/README.md)
   - Reference: [Linux Commands – GeeksforGeeks](https://www.geeksforgeeks.org/linux-unix/linux-commands/)
