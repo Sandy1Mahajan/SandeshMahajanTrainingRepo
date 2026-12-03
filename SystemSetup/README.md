@@ -1,6 +1,4 @@
-# Training Repository – Quick Navigation
-
-Welcome to my training repository. Use the links below to navigate through different technology folders and their README documentation.
+# SandeshMahajanTrainingRepo – Quick Navigation
 
 ## Technology-wise Documentation
 
@@ -16,6 +14,3 @@ Welcome to my training repository. Use the links below to navigate through diffe
 
 ---
 
-**Repository:** SandeshMahajanTrainingRepo
-
-**Purpose:** Maintain technology-wise learning notes, commands, examples, and practical implementations.
