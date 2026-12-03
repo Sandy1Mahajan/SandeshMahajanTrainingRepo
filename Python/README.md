@@ -34,6 +34,9 @@ Python is a high-level, interpreted, general-purpose programming language known 
 
 </details>
 
+</details>
+
+
 <details>
 <summary><b>Advanced Python</b></summary>
 
