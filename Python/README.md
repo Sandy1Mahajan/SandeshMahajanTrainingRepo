@@ -40,8 +40,8 @@ Python is a high-level, interpreted, general-purpose programming language known 
 - [OOPs](#oops)
 - [Exception Handling](#exception-handling)
 - [File Handling](#file-handling)
-
-</details>
+- [Pandas](#pandas)
+- [SQLAlchemy](#sqlalchemy)
 
 </details>
 
