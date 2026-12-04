@@ -2776,6 +2776,7 @@ SQLAlchemy is a Python library used to connect Python applications with database
 **Installation**
 
 ```bash
+# Install SQLAlchemy and PostgreSQL driver
 pip install sqlalchemy psycopg
 ```
 
@@ -2789,15 +2790,19 @@ SQLAlchemy uses an Engine to establish a connection between Python and PostgreSQ
 **Example**
 
 ```python
+# Import create_engine to connect Python with a database
 from sqlalchemy import create_engine
 
-# Connect to PostgreSQL database
+# Create an engine using PostgreSQL connection details
+# Format: database_type+driver://username:password@host:port/database_name
 engine = create_engine(
     "postgresql+psycopg://postgres:password@localhost:5432/company"
 )
 
-# Check database connection
+# Open a connection to check whether the database is accessible
 with engine.connect() as connection:
+
+    # Print message if connection is successful
     print("Database connected successfully")
 ```
 
@@ -2813,7 +2818,7 @@ Database connected successfully
 postgresql+psycopg://username:password@localhost:5432/database_name
 ```
 
-- `postgresql` – Database name.
+- `postgresql` – Database type.
 - `psycopg` – PostgreSQL driver.
 - `username` – PostgreSQL username.
 - `password` – PostgreSQL password.
@@ -2823,27 +2828,37 @@ postgresql+psycopg://username:password@localhost:5432/database_name
 
 ## Creating Tables
 
-SQLAlchemy allows us to create database tables using Python classes.
+SQLAlchemy allows us to create database tables using Python classes. Each class represents a table, and its attributes represent table columns.
 
 **Example**
 
 ```python
+# Import datatypes for table columns
 from sqlalchemy import String, Integer
+
+# Import classes to define database models
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
-# Create base class
+# Create a base class for all database models
 class Base(DeclarativeBase):
     pass
 
-# Create employee table
+# Define Employee class to create employees table
 class Employee(Base):
+
+    # Set the actual table name in PostgreSQL
     __tablename__ = "employees"
 
+    # Create an id column as the primary key
     id: Mapped[int] = mapped_column(primary_key=True)
+
+    # Create a name column that stores up to 50 characters
     name: Mapped[str] = mapped_column(String(50))
+
+    # Create an age column that stores integer values
     age: Mapped[int] = mapped_column(Integer)
 
-# Create table in PostgreSQL
+# Create all tables defined using Base in the database
 Base.metadata.create_all(engine)
 
 print("Table created successfully")
@@ -2857,19 +2872,24 @@ Table created successfully
 
 ## Inserting Records
 
-The `Session` is used to perform database operations such as inserting records.
+The `Session` is used to perform database operations such as inserting records. The `add()` method adds an object, and `commit()` saves the changes in the database.
 
 **Example**
 
 ```python
+# Import Session to perform database operations
 from sqlalchemy.orm import Session
 
-# Insert employee record
+# Open a session with the PostgreSQL database
 with Session(engine) as session:
 
+    # Create a new employee object
     emp = Employee(name="Sandesh", age=22)
 
+    # Add the employee object to the session
     session.add(emp)
+
+    # Save the employee record permanently in the database
     session.commit()
 
     print("Employee inserted successfully")
@@ -2883,19 +2903,27 @@ Employee inserted successfully
 
 ## Fetching Records
 
-The `select()` function is used to retrieve records from a database.
+The `select()` function is used to retrieve records from a database. The `scalars()` method returns the employee objects from the query result.
 
 **Example**
 
 ```python
+# Import select to retrieve records from the database
 from sqlalchemy import select
 
-# Fetch all employees
+# Open a database session
 with Session(engine) as session:
 
-    employees = session.scalars(select(Employee)).all()
+    # Create a query to select all employees
+    stmt = select(Employee)
 
+    # Execute the query and get all employee objects
+    employees = session.scalars(stmt).all()
+
+    # Display employee details one by one
     for emp in employees:
+
+        # Print employee id, name and age
         print(emp.id, emp.name, emp.age)
 ```
 
@@ -2907,18 +2935,21 @@ with Session(engine) as session:
 
 ## Filtering Records
 
-The `where()` method is used to retrieve records based on conditions.
+The `where()` method is used to retrieve records based on specific conditions.
 
 **Example**
 
 ```python
-# Fetch employees whose age is greater than 21
+# Open a database session
 with Session(engine) as session:
 
+    # Select employees whose age is greater than 21
     stmt = select(Employee).where(Employee.age > 21)
 
+    # Execute the query and get matching employees
     employees = session.scalars(stmt).all()
 
+    # Display the names of matching employees
     for emp in employees:
         print(emp.name)
 ```
@@ -2931,19 +2962,24 @@ Sandesh
 
 ## Updating Records
 
-We can update records by fetching an object, modifying its attributes and committing the transaction.
+We can update records by fetching an existing object, modifying its attributes and committing the transaction.
 
 **Example**
 
 ```python
-# Update employee age
+# Open a database session
 with Session(engine) as session:
 
+    # Find employee whose primary key is 1
     emp = session.get(Employee, 1)
 
+    # Check whether employee exists
     if emp:
+
+        # Change employee age from 22 to 23
         emp.age = 23
 
+        # Save the updated record in the database
         session.commit()
 
         print("Employee updated successfully")
@@ -2957,18 +2993,24 @@ Employee updated successfully
 
 ## Deleting Records
 
-The `delete()` method is used to remove records from a database.
+The `delete()` method is used to remove records from a database. We first fetch the record and then delete it using the session.
 
 **Example**
 
 ```python
-# Delete employee record
+# Open a database session
 with Session(engine) as session:
 
+    # Find employee whose primary key is 1
     emp = session.get(Employee, 1)
 
+    # Check whether employee exists
     if emp:
+
+        # Mark employee record for deletion
         session.delete(emp)
+
+        # Apply deletion permanently in the database
         session.commit()
 
         print("Employee deleted successfully")
@@ -2987,11 +3029,13 @@ ORM stands for Object Relational Mapping. It allows us to interact with database
 **Example**
 
 ```python
-# Create employee object
+# Create an employee object using the Employee class
 employee = Employee(name="Rahul", age=24)
 
-# Access object attributes
+# Access the name attribute of the object
 print(employee.name)
+
+# Access the age attribute of the object
 print(employee.age)
 ```
 
@@ -3004,11 +3048,11 @@ Rahul
 
 ## Important SQLAlchemy Concepts
 
-- **Engine:** Establishes a connection with the database.
+- **Engine:** Establishes and manages connections with the database.
 - **Session:** Manages database operations and transactions.
 - **Model:** Python class representing a database table.
 - **ORM:** Maps Python objects to database records.
-- **Query:** Retrieves or modifies database records.
-- **Commit:** Saves changes permanently.
+- **Query:** Used to retrieve or modify database records.
+- **Commit:** Saves changes permanently in the database.
 - **Rollback:** Reverts uncommitted changes.
 - **Relationship:** Defines relationships between database tables.
