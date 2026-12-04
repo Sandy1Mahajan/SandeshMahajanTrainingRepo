@@ -36,7 +36,6 @@
 
 This guide contains step-by-step commands to install and verify the core development tools, languages, databases, and IDEs used in this repository.
 
----
 
 ## 1. Update System Packages
 Before installing any software, update your local package index:
@@ -44,7 +43,6 @@ Before installing any software, update your local package index:
 sudo apt update && sudo apt upgrade -y
 ```
 
----
 
 ## 2. Git
 Install Git for version control and configure your identity:
@@ -57,7 +55,6 @@ git config --global user.name "Your Name"
 git config --global user.email "your.email@example.com"
 ```
 
----
 
 ## 3. Python 3
 Install Python 3, `pip` (package manager), and `venv` (virtual environments):
@@ -67,7 +64,6 @@ python3 --version
 pip3 --version
 ```
 
----
 
 ## 4. Java (OpenJDK 17 / 21)
 Install OpenJDK (LTS version) for Core Java and Spring Boot development:
@@ -77,7 +73,6 @@ java -version
 javac -version
 ```
 
----
 
 ## 5. PostgreSQL
 Install PostgreSQL database server and client utilities:
@@ -92,7 +87,6 @@ sudo -u postgres psql
 ```
 *(Default Port: `5432`)*
 
----
 
 ## 6. pgAdmin 4
 Install pgAdmin 4 (Desktop & Web mode) from the official repository:
@@ -106,7 +100,6 @@ sudo apt update
 sudo apt install pgadmin4 -y
 ```
 
----
 
 ## 7. Visual Studio Code (VS Code)
 Install VS Code using Snap:
@@ -115,7 +108,6 @@ sudo snap install --classic code
 code --version
 ```
 
----
 
 ## 8. Sublime Text
 Install Sublime Text using Snap:
@@ -124,7 +116,6 @@ sudo snap install sublime-text --classic
 subl --version
 ```
 
----
 
 ## 9. IntelliJ IDEA (Community Edition)
 Install IntelliJ IDEA Community Edition using Snap:
