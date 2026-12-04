@@ -2769,27 +2769,36 @@ JSON file created successfully
 
 # SQLAlchemy
 
+# SQLAlchemy with PostgreSQL
+
 SQLAlchemy is a Python library used to connect Python applications with databases. It allows us to perform database operations using Python code instead of writing raw SQL queries.
 
+**Installation**
 
-**Example**
-
-```python
-# pip install sqlalchemy
+```bash
+pip install sqlalchemy psycopg
 ```
+
+- `sqlalchemy` – Used to perform database operations.
+- `psycopg` – Used to connect Python with PostgreSQL.
 
 ## Database Connection
 
-SQLAlchemy uses an Engine to establish a connection between Python and a database.
+SQLAlchemy uses an Engine to establish a connection between Python and PostgreSQL.
 
 **Example**
 
 ```python
 from sqlalchemy import create_engine
 
-engine = create_engine("sqlite:///employees.db")
+# Connect to PostgreSQL database
+engine = create_engine(
+    "postgresql+psycopg://postgres:password@localhost:5432/company"
+)
 
-print("Database connected successfully")
+# Check database connection
+with engine.connect() as connection:
+    print("Database connected successfully")
 ```
 
 **Output**
@@ -2798,6 +2807,20 @@ print("Database connected successfully")
 Database connected successfully
 ```
 
+**Connection URL Format**
+
+```text
+postgresql+psycopg://username:password@localhost:5432/database_name
+```
+
+- `postgresql` – Database name.
+- `psycopg` – PostgreSQL driver.
+- `username` – PostgreSQL username.
+- `password` – PostgreSQL password.
+- `localhost` – Database server address.
+- `5432` – PostgreSQL port.
+- `database_name` – Database to connect with.
+
 ## Creating Tables
 
 SQLAlchemy allows us to create database tables using Python classes.
@@ -2805,14 +2828,14 @@ SQLAlchemy allows us to create database tables using Python classes.
 **Example**
 
 ```python
-from sqlalchemy import create_engine, String, Integer
+from sqlalchemy import String, Integer
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
-engine = create_engine("sqlite:///employees.db")
-
+# Create base class
 class Base(DeclarativeBase):
     pass
 
+# Create employee table
 class Employee(Base):
     __tablename__ = "employees"
 
@@ -2820,6 +2843,7 @@ class Employee(Base):
     name: Mapped[str] = mapped_column(String(50))
     age: Mapped[int] = mapped_column(Integer)
 
+# Create table in PostgreSQL
 Base.metadata.create_all(engine)
 
 print("Table created successfully")
@@ -2840,7 +2864,9 @@ The `Session` is used to perform database operations such as inserting records.
 ```python
 from sqlalchemy.orm import Session
 
+# Insert employee record
 with Session(engine) as session:
+
     emp = Employee(name="Sandesh", age=22)
 
     session.add(emp)
@@ -2864,7 +2890,9 @@ The `select()` function is used to retrieve records from a database.
 ```python
 from sqlalchemy import select
 
+# Fetch all employees
 with Session(engine) as session:
+
     employees = session.scalars(select(Employee)).all()
 
     for emp in employees:
@@ -2884,7 +2912,9 @@ The `where()` method is used to retrieve records based on conditions.
 **Example**
 
 ```python
+# Fetch employees whose age is greater than 21
 with Session(engine) as session:
+
     stmt = select(Employee).where(Employee.age > 21)
 
     employees = session.scalars(stmt).all()
@@ -2906,14 +2936,17 @@ We can update records by fetching an object, modifying its attributes and commit
 **Example**
 
 ```python
+# Update employee age
 with Session(engine) as session:
+
     emp = session.get(Employee, 1)
 
-    emp.age = 23
+    if emp:
+        emp.age = 23
 
-    session.commit()
+        session.commit()
 
-    print("Employee updated successfully")
+        print("Employee updated successfully")
 ```
 
 **Output**
@@ -2929,13 +2962,16 @@ The `delete()` method is used to remove records from a database.
 **Example**
 
 ```python
+# Delete employee record
 with Session(engine) as session:
+
     emp = session.get(Employee, 1)
 
-    session.delete(emp)
-    session.commit()
+    if emp:
+        session.delete(emp)
+        session.commit()
 
-    print("Employee deleted successfully")
+        print("Employee deleted successfully")
 ```
 
 **Output**
@@ -2951,8 +2987,10 @@ ORM stands for Object Relational Mapping. It allows us to interact with database
 **Example**
 
 ```python
+# Create employee object
 employee = Employee(name="Rahul", age=24)
 
+# Access object attributes
 print(employee.name)
 print(employee.age)
 ```
