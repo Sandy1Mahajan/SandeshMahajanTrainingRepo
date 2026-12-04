@@ -16,6 +16,9 @@
 
 - [Linux – Open README](../Linux/README.md)
   - Reference: [Linux Commands](https://www.geeksforgeeks.org/linux-unix/linux-commands/) – **Source: GeeksforGeeks**
+ 
+- [Shell Scripting – Open Folder](../Shell-Scripting/)
+  - Reference: [Bash Scripting Tutorial](https://www.akamai.com/cloud/guides/solving-real-world-problems-with-bash-scripts-a-tutorial/#using-dates-and-times-in-bash-scripts) – **Source: Akamai**
 
 - [PostgreSQL – Open README](../PostgreSql/README.md)
   - Reference: [PostgreSQL Tutorial](https://www.geeksforgeeks.org/postgresql/postgresql-tutorial/) – **Source: GeeksforGeeks**
