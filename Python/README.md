@@ -3056,3 +3056,308 @@ Rahul
 - **Commit:** Saves changes permanently in the database.
 - **Rollback:** Reverts uncommitted changes.
 - **Relationship:** Defines relationships between database tables.
+
+  # FastAPI
+
+FastAPI is a Python web framework used to build REST APIs. It is fast, easy to use, and automatically provides API documentation.
+
+## Installation
+
+```bash
+pip install fastapi uvicorn
+```
+
+- `fastapi` – Used to create APIs.
+- `uvicorn` – Used to run the FastAPI application.
+
+## Project Structure
+
+```text
+fastApiProject/
+│
+├── main.py
+├── models.py
+└── fastEnv/
+```
+
+## Creating a Model (models.py)
+
+Pydantic models define the structure of data and validate incoming request data.
+
+```python
+from pydantic import BaseModel
+
+# Define the structure of a product
+class Product(BaseModel):
+    id: int
+    name: str
+    desc: str
+    price: float
+    quantity: int
+```
+
+- `BaseModel` – Base class used for data validation.
+- `id: int` – Product ID must be an integer.
+- `name: str` – Product name must be a string.
+- `price: float` – Product price must be a number.
+
+## Creating APIs (main.py)
+
+```python
+# Import FastAPI to create the application
+# HTTPException handles errors and status provides HTTP status codes
+from fastapi import FastAPI, HTTPException, status
+
+# Import Product model from models.py
+from models import Product
+
+# Create FastAPI application instance
+app = FastAPI()
+
+
+# Sample product data stored in a Python list
+products = [
+    Product(id=1, name="bat", desc="to play cricket", price=500, quantity=10),
+    Product(id=2, name="ball", desc="to play cricket", price=150, quantity=20),
+    Product(id=3, name="gloves", desc="to play cricket", price=300, quantity=15),
+    Product(id=4, name="helmet", desc="to protect head", price=1200, quantity=8),
+    Product(id=5, name="pads", desc="to protect legs", price=800, quantity=12),
+    Product(id=6, name="stumps", desc="cricket wickets", price=400, quantity=10),
+    Product(id=7, name="shoes", desc="cricket playing shoes", price=1500, quantity=7),
+    Product(id=8, name="jersey", desc="cricket team uniform", price=600, quantity=20),
+    Product(id=9, name="kit bag", desc="to carry cricket equipment", price=1000, quantity=5),
+    Product(id=10, name="thigh guard", desc="to protect thighs", price=350, quantity=10),
+    Product(id=11, name="bat grip", desc="grip for cricket bat", price=80, quantity=30)
+]
+
+
+# GET API: Returns a welcome message
+@app.get("/")
+def greet():
+    return "Welcome to the project!"
+
+
+# GET API: Returns all products
+@app.get("/product")
+def get_products():
+
+    # Check whether the product list is empty
+    if not products:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="No products available"
+        )
+
+    return products
+
+
+# GET API: Returns a product using its ID
+# product_id is a dynamic path parameter
+@app.get("/product/{product_id}")
+def get_product_by_id(product_id: int):
+
+    # Search for the matching product ID
+    for item in products:
+        if item.id == product_id:
+            return item
+
+    # Raise error if product is not found
+    raise HTTPException(
+        status_code=status.HTTP_404_NOT_FOUND,
+        detail="Product not found"
+    )
+
+
+# POST API: Adds a new product
+# new_product receives data from the request body
+@app.post("/product", status_code=status.HTTP_201_CREATED)
+def add_product(new_product: Product):
+
+    # Check whether the product ID already exists
+    for item in products:
+        if item.id == new_product.id:
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="Product with this ID already exists"
+            )
+
+    # Add the new product to the list
+    products.append(new_product)
+
+    return {
+        "message": "Product added successfully",
+        "product": new_product
+    }
+
+
+# PUT API: Updates an existing product
+@app.put("/product/{product_id}")
+def update_product(product_id: int, updated_product: Product):
+
+    # enumerate() provides both index and product
+    for index, item in enumerate(products):
+
+        # Find the product using its ID
+        if item.id == product_id:
+
+            # Prevent changing the product ID
+            if updated_product.id != product_id:
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail="Product ID cannot be changed"
+                )
+
+            # Replace the old product with updated data
+            products[index] = updated_product
+
+            return {
+                "message": "Product updated successfully",
+                "product": updated_product
+            }
+
+    # Raise error if product is not found
+    raise HTTPException(
+        status_code=status.HTTP_404_NOT_FOUND,
+        detail="Product not found"
+    )
+
+
+# DELETE API: Deletes a product using its ID
+@app.delete("/product/{product_id}")
+def delete_product(product_id: int):
+
+    # enumerate() provides index and product
+    for index, item in enumerate(products):
+
+        # Check whether the product ID matches
+        if item.id == product_id:
+
+            # pop() removes and returns the deleted product
+            deleted_product = products.pop(index)
+
+            return {
+                "message": "Product deleted successfully",
+                "product": deleted_product
+            }
+
+    # Raise error if product is not found
+    raise HTTPException(
+        status_code=status.HTTP_404_NOT_FOUND,
+        detail="Product not found"
+    )
+```
+
+## Running the FastAPI Application
+
+Run the following command from the project directory:
+
+```bash
+uvicorn main:app --reload
+```
+
+- `uvicorn` – Starts the application server.
+- `main` – Python file name.
+- `app` – FastAPI application object.
+- `--reload` – Restarts the server automatically when code changes.
+
+## API Documentation
+
+After starting the server, open these URLs in your browser:
+
+| URL | Description |
+|---|---|
+| `http://127.0.0.1:8000/` | Welcome API |
+| `http://127.0.0.1:8000/docs` | Swagger UI documentation |
+| `http://127.0.0.1:8000/redoc` | ReDoc documentation |
+
+## CRUD Operations
+
+CRUD stands for Create, Read, Update, and Delete.
+
+| Operation | HTTP Method | Endpoint | Description |
+|---|---|---|---|
+| Create | POST | `/product` | Add a product |
+| Read | GET | `/product` | Get all products |
+| Read | GET | `/product/{product_id}` | Get product by ID |
+| Update | PUT | `/product/{product_id}` | Update a product |
+| Delete | DELETE | `/product/{product_id}` | Delete a product |
+
+## Testing APIs Using Postman
+
+Postman is a tool used to send HTTP requests and test APIs.
+
+**Example: Add a Product**
+
+- Method: `POST`
+- URL: `http://127.0.0.1:8000/product`
+- Select Body → raw → JSON.
+
+Request Body:
+
+```json
+{
+    "id": 12,
+    "name": "cricket cap",
+    "desc": "to protect from sunlight",
+    "price": 250,
+    "quantity": 10
+}
+```
+
+**Example: Get All Products**
+
+- Method: `GET`
+- URL: `http://127.0.0.1:8000/product`
+
+**Example: Get Product by ID**
+
+- Method: `GET`
+- URL: `http://127.0.0.1:8000/product/1`
+
+**Example: Update a Product**
+
+- Method: `PUT`
+- URL: `http://127.0.0.1:8000/product/1`
+
+Request Body:
+
+```json
+{
+    "id": 1,
+    "name": "English Willow Bat",
+    "desc": "Professional cricket bat",
+    "price": 2500,
+    "quantity": 5
+}
+```
+
+**Example: Delete a Product**
+
+- Method: `DELETE`
+- URL: `http://127.0.0.1:8000/product/1`
+
+## HTTP Status Codes
+
+| Status Code | Meaning | Usage |
+|---|---|---|
+| 200 | OK | Request successful |
+| 201 | Created | New product created |
+| 400 | Bad Request | Invalid request |
+| 404 | Not Found | Product does not exist |
+| 409 | Conflict | Product ID already exists |
+| 422 | Unprocessable Entity | Invalid input data |
+
+## Important FastAPI Concepts
+
+- **FastAPI:** Framework used to build REST APIs.
+- **Uvicorn:** ASGI server used to run FastAPI.
+- **Pydantic:** Used for data validation.
+- **BaseModel:** Defines the structure of request data.
+- **Path Parameters:** Values passed through the URL, such as `/product/1`.
+- **Query Parameters:** Values passed after `?` in the URL.
+- **Request Body:** Data sent to the API, usually in JSON format.
+- **HTTPException:** Used to return errors.
+- **Decorators:** `@app.get()`, `@app.post()`, `@app.put()`, and `@app.delete()` define API endpoints.
+- **Swagger UI:** Interactive API documentation available at `/docs`.
+
+**Note:** This example stores products in a Python list, so data is temporary and will be lost when the application restarts. For production applications, FastAPI can be connected to PostgreSQL using SQLAlchemy.
