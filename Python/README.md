@@ -43,6 +43,7 @@ Python is a high-level, interpreted, general-purpose programming language known 
 - [File Handling](#file-handling)
 - [Pandas](#pandas)
 - [SQLAlchemy](#sqlalchemy)
+- [FastAPI](#fastapi)
 
 </details>
 
@@ -3360,4 +3361,4 @@ Request Body:
 - **Decorators:** `@app.get()`, `@app.post()`, `@app.put()`, and `@app.delete()` define API endpoints.
 - **Swagger UI:** Interactive API documentation available at `/docs`.
 
-**Note:** This example stores products in a Python list, so data is temporary and will be lost when the application restarts. For production applications, FastAPI can be connected to PostgreSQL using SQLAlchemy.
+
