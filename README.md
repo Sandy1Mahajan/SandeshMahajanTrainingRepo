@@ -1,6 +1,6 @@
 # SandeshMahajanTrainingRepo – Quick Navigation
 
-## Technology-wise Documentation
+## Technology-wise Documentation 
 
 - [Angular – Open README](./Angular/README.md)
   - Reference: [Angular Documentation](https://angular.dev/overview) – **Source: Angular Official**
